@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>微處理機闖關筆記</title>
+<meta name="claude:search" content="手機用的微處理機複習闖關遊戲，題目照高職講義 Chap.1 到 Chap.8 加上公式計算出題。玩家在像答案卡的選項上作答選擇、是非與排序題，帶著三格電量闖關，答錯的題目會收進錯題本反覆出現，連對兩次才算學會。畫面像畫滿螢光筆和紅筆的筆記本，有一顆會做表情的晶片吉祥物。類似測驗遊戲、刷題、間隔重複複習。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fff;--ink:#1d1d21;--soft:#5f5f69;--rule:#dfe7f1;--rule2:#b8c2cf;--mgn:#f3b3b3;--hl:#ffe53b;--hls:#ffe53b;--red:#d4261d;--bub:#e0707a;--card:#fff;--chip:#2e2e34;--chipD:#202025;--pin:#c2c5cc;--fill:#2b2b2b;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#141416;--ink:#eceae4;--soft:#a7a6ae;--rule:#25252b;--rule2:#3d3d45;--mgn:#5a2a2a;--hl:#f0d62a;--hls:rgba(240,214,42,.36);--red:#ff6a5d;--bub:#ea8c94;--card:#1c1c20;--chip:#3b3b43;--chipD:#2b2b31;--pin:#8e919a;--fill:#eceae4;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#141416;--ink:#eceae4;--soft:#a7a6ae;--rule:#25252b;--rule2:#3d3d45;--mgn:#5a2a2a;--hl:#f0d62a;--hls:rgba(240,214,42,.36);--red:#ff6a5d;--bub:#ea8c94;--card:#1c1c20;--chip:#3b3b43;--chipD:#2b2b31;--pin:#8e919a;--fill:#eceae4;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom)}
+.hand{font-family:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",serif}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+mark{background:var(--hl);color:#1d1d21;padding:0 .15em}
+h2{font-size:24px;margin:26px 0 4px;line-height:1.2}
+.btn{min-height:50px;padding:10px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--card);font-weight:700;font-size:16px;box-shadow:0 3px 0 var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn.y{background:var(--hl);color:#1d1d21}
+.btn:disabled{opacity:.4;box-shadow:none;cursor:default;transform:none}
+
+.hero{background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);border-bottom:2px solid var(--ink);padding:max(18px,env(safe-area-inset-top)) 0 22px}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,160px);gap:6px;align-items:center}
+h1{font-size:clamp(36px,10vw,52px);line-height:1.12;margin:4px 0 10px;font-weight:700}
+h1 span{background:linear-gradient(transparent 55%,var(--hls) 55% 92%,transparent 92%);padding:0 .05em}
+.note{color:var(--red);font-size:17px;line-height:1.5;margin:0;transform:rotate(-1.2deg);transform-origin:left}
+.art{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.stats div{border-top:2px solid var(--ink);padding-top:4px}
+.stats b{display:block;font-size:30px;line-height:1.15}
+.stats span{font-size:13px;color:var(--soft)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+
+.sub{color:var(--soft);font-size:14px;margin:0 0 6px}
+.ch{display:grid;grid-template-columns:44px minmax(0,1fr) 56px;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1.5px dashed var(--rule2);padding:12px 0;min-height:76px}
+.ch .no{font-size:34px;font-weight:700;line-height:1;text-align:center}
+.ch b{display:block;font-size:17px;line-height:1.35}
+.ch small{display:block;color:var(--soft);font-size:13px}
+.bar{display:block;height:9px;border:1.5px solid var(--ink);border-radius:5px;margin-top:6px;overflow:hidden;max-width:240px}
+.bar i{display:block;height:100%;background:var(--hl)}
+.stamp{width:54px;height:54px;border-radius:50%;border:2.5px solid var(--red);color:var(--red);display:grid;place-items:center;font-weight:700;font-size:17px;transform:rotate(-14deg);line-height:1}
+.stamp.none{border:2px dashed var(--rule2);color:var(--soft);transform:none;font-size:13px;font-weight:400}
+.foot{padding-top:22px;padding-bottom:36px;color:var(--soft);font-size:14px}
+.foot .btn{width:auto;min-height:44px;font-size:14px;box-shadow:none;border-color:var(--rule2);color:var(--soft)}
+.foot .btn.arm{border-color:var(--red);color:var(--red)}
+
+.pt{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink);padding-top:env(safe-area-inset-top)}
+.pt .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
+.back{min-height:44px;border:2px solid var(--ink);border-radius:10px;background:var(--card);font-weight:700;padding:0 12px;flex:none}
+.lbl{flex:1;font-weight:700;font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc{font-size:24px;font-weight:700;flex:none}
+.bat{display:inline-flex;gap:2px;padding:2px;border:2px solid var(--ink);border-radius:4px;position:relative;flex:none;margin-right:4px}
+.bat::after{content:"";position:absolute;right:-6px;top:50%;width:4px;height:8px;margin-top:-4px;background:var(--ink);border-radius:0 2px 2px 0}
+.bat i{width:9px;height:15px;border-radius:1px}
+.bat i.on{background:var(--ink)}
+.bat.low i.on{background:var(--red)}
+.prog{height:6px;background:var(--rule)}
+.prog i{display:block;height:100%;background:var(--ink);transition:width .3s}
+
+.mr{display:flex;align-items:center;gap:12px;margin:12px 0 8px}
+.mr svg{width:76px;flex:none}
+.say{position:relative;border:2px solid var(--ink);border-radius:14px;padding:7px 12px;background:var(--card);font-size:17px;line-height:1.4}
+.say::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-7px;border-style:solid;border-width:7px 9px 7px 0;border-color:transparent var(--ink) transparent transparent}
+.say.bad{color:var(--red)}
+.qn{display:flex;justify-content:space-between;gap:8px;color:var(--soft);font-size:14px;margin-bottom:6px}
+.qc{border:2px solid var(--ink);border-radius:12px;background:var(--card);padding:14px 16px 16px 32px;position:relative}
+.qc::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--mgn)}
+.tag{display:inline-block;border:1.5px solid var(--ink);border-radius:4px;padding:0 6px;font-size:13px;font-weight:700;margin-bottom:6px}
+.qt{font-size:19px;font-weight:700;line-height:1.55;margin:0}
+.opts{margin:14px 0 0;display:grid;gap:8px}
+.op{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:6px;width:100%;min-height:54px;text-align:left;border:2px solid var(--ink);border-radius:10px;background:var(--card);padding:8px 12px 8px 6px;font-size:16px;line-height:1.45}
+.bb{width:34px;height:22px;border:2px solid var(--bub);border-radius:50%;display:grid;place-items:center;color:var(--bub);font-size:12px;font-weight:700;justify-self:center}
+.op:disabled{cursor:default}
+.op.dim{opacity:.5}
+.op.right{background:var(--hl);color:#1d1d21;border-color:#1d1d21}
+.op.right .bb{border-color:#1d1d21;color:#1d1d21}
+.op.sel .bb{background:var(--fill);border-color:var(--fill);color:transparent}
+.op.right.sel .bb{background:#1d1d21;border-color:#1d1d21}
+.op.wrong{border-color:var(--red)}
+.op.wrong .tx{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
+.tf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.tf .op{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:92px;padding:10px}
+.tf .big{font-size:38px;line-height:1;font-weight:700}
+.slots{list-style:none;margin:14px 0 8px;padding:0;display:grid;gap:6px}
+.slot{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:8px;min-height:48px;border:2px dashed var(--rule2);border-radius:10px;padding:5px 10px 5px 6px;width:100%;background:none;text-align:left;color:var(--soft);font-size:16px;line-height:1.4}
+.slot .n{width:26px;height:26px;border-radius:50%;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font-weight:700;font-size:14px}
+.slot.f{border-style:solid;border-color:var(--ink);background:var(--card);color:var(--ink)}
+.slot.ok{background:var(--hl);color:#1d1d21;border-color:#1d1d21}
+.slot.no{border-color:var(--red);color:var(--red)}
+.slot:disabled{cursor:default}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pc{min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:22px;background:var(--card);font-weight:600;font-size:15px;text-align:left}
+.pc:disabled{opacity:.25;cursor:default}
+.orow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.fb{margin:16px 0 30px;padding:12px 14px 14px;border-left:4px solid var(--red);background:var(--card);border-radius:0 10px 10px 0}
+.fb h3{margin:0 0 6px;font-size:24px;line-height:1.3;color:var(--red)}
+.fb h3.g{color:var(--ink)}
+.fb .ex{margin:0 0 14px;font-size:18px;color:var(--red);line-height:1.55}
+.seq{margin:0 0 10px;padding-left:1.5em;font-size:15px}
+
+.res{text-align:center;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:36px}
+.res .lb{font-weight:700;color:var(--soft);margin:0}
+.stamp.big{width:136px;height:136px;font-size:42px;border-width:5px;margin:14px auto 10px;animation:stampIn .35s ease-out}
+.stamp.big.out{font-size:34px}
+.msg{font-size:20px;margin:0 0 18px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:left}
+.nums div{border-top:2px solid var(--ink);padding-top:4px}
+.nums b{display:block;font-size:30px;line-height:1.15}
+.nums span{font-size:13px;color:var(--soft)}
+.miss,.bk{list-style:none;margin:6px 0 0;padding:0;text-align:left}
+.miss li,.bk li{border-bottom:1.5px dashed var(--rule2);padding:12px 0}
+.miss p,.bk p{margin:0}
+.miss .a,.bk .a{margin-top:4px;font-size:15px}
+.bk small,.miss small{color:var(--soft);font-size:13px;display:block}
+.bk .e{color:var(--red);font-size:16px;margin-top:4px}
+.empty{text-align:center;padding:30px 0}
+.empty svg{width:120px}
+.res .acts{margin-top:22px}
+.one{margin-top:10px}
+
+@keyframes hop{0%,100%{transform:none}40%{transform:translateY(-9px)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px) rotate(-5deg)}75%{transform:translateX(5px) rotate(5deg)}}
+@keyframes stampIn{from{transform:scale(1.7) rotate(-14deg);opacity:0}to{transform:rotate(-14deg);opacity:1}}
+.chip .fo,.chip .fb{display:none}
+.chip.ok .fn,.chip.bad .fn{display:none}
+.chip.ok .fo,.chip.bad .fb{display:inline}
+.chip.ok{animation:hop .45s ease}
+.chip.bad{animation:shake .4s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="v"><p class="wrap" style="padding-top:40px">載入中…</p></main>
+<script>
+{
+const CH=[
+{k:'c1',n:'Chap.1',t:'微處理機基本概念',q:[
+['m','第二代電腦（1954～1964）主要使用什麼元件？',['電晶體','真空管','積體電路（SSI、MSI）','超大型積體電路（VLSI）'],'1 代真空管 → 2 代電晶體 → 3 代 IC（SSI、MSI）→ 4 代 VLSI → 5 代人工智慧。'],
+['o','依年代先後，排出電腦主要元件的演進',['真空管','電晶體','積體電路 SSI、MSI','超大型積體電路 VLSI','人工智慧 AI'],'1945 真空管、1954 電晶體、1964 IC、1970 VLSI、1990 AI。'],
+['m','第一代電腦的執行速度單位是？',['ms 毫秒','μs 微秒','ns 奈秒','ps 皮秒'],'ms → μs → ns → ps，一代比一代快約 1000 倍。'],
+['m','Intel 4004 大約有 2300 個電晶體，講義把它歸在哪個積體電路等級？',['LSI 大型','SSI 小型','MSI 中型','GLSI 巨大型'],'講義紅筆：2300 個電晶體 → 4004（LSI）。'],
+['m','LSI（大型積體電路）的邏輯閘數量大約是？',['101～1000 個','10 個以下','1001～10⁵ 個','10⁶ 個以上'],'SSI 10 以下、MSI 約 100 以內、LSI 101～1000、VLSI 1001～10⁵。'],
+['m','負責「從記憶體提取指令、解碼後產生時序訊號」的是？',['控制單元 CU','算術邏輯單元 ALU','記憶單元 MU','輸出單元 OU'],'CU 是整部電腦的中樞神經。'],
+['t','CPU ＝ 控制單元（CU）＋ 算術邏輯單元（ALU）。',true,'講義紅筆框起來的：CU ＋ ALU ＝ CPU。'],
+['m','下列哪一個「不是」ALU 的工作？',['提取指令並解碼','加、減、乘、除','AND、OR、XOR 邏輯運算','移位、比較'],'提取、解碼是 CU 的事。ALU 算完把結果放在暫存器，專用累加器是 AX。'],
+['m','Windows、Linux 屬於哪一類軟體？',['系統軟體－作業系統','系統軟體－公用服務程式','應用軟體－套裝軟體','應用軟體－開發軟體'],'作業系統：分配管理系統資源、提供使用者介面、執行應用軟體。'],
+['m','編譯程式、組譯程式、解譯程式屬於？',['語言處理程式','公用服務程式','作業系統','套裝軟體'],'把原始程式轉成目的程式的，都叫語言處理程式。'],
+['m','連結程式 Linker、載入程式 Loader、偵錯程式 Debugger 屬於？',['公用服務程式','語言處理程式','作業系統','開發軟體'],'公用服務程式＝電腦工具程式，編輯程式 Editor 也是。'],
+['m','Microsoft Office、PC-cillin、AutoCAD 屬於？',['套裝軟體','開發軟體','作業系統','公用服務程式'],'為大眾設計、量產販售的就是套裝軟體。'],
+['m','公司為自己需求量身打造的 ERP、會計、人事系統屬於？',['開發軟體','套裝軟體','作業系統','語言處理程式'],'針對特定使用者需求設計 → 開發軟體。'],
+['o','排出指令執行的六個步驟',['提取指令','指令解碼','計算運算元有效位址','提取運算元','執行指令','存放結果'],'①② 是提取週期（IR、ID），③～⑥ 是執行週期（MAR、MDR）。'],
+['m','指令執行步驟中，哪兩步屬於「提取週期」？',['提取指令、指令解碼','提取運算元、執行指令','執行指令、存放結果','計算有效位址、提取運算元'],'提取週期只有 ①提取指令 ②指令解碼，後面四步都是執行週期。'],
+['m','適合發展人工智慧（AI）的語言是？',['LISP','COBOL','Fortran','dBase'],'LISP 適合 AI，另一個適合 AI 的是 Prolog。'],
+['m','指令很文字化、檔案處理強、最適合商業用途的語言是？',['COBOL','Fortran','BASIC','Pascal'],'COBOL ＝ 商業；Fortran ＝ 科學、工程計算。'],
+['m','最適合初學者的語言是？',['BASIC','C/C++','COBOL','LISP'],'BASIC：最適合初學者的一種語言。'],
+['t','C/C++ 同時具備高階與低階語言的特性，可攜性極高，是發展系統的利器。',true,'講義原句。'],
+['t','Python 是編譯式語言。',false,'Python 採直譯式，支援物件導向、跨平台、容易擴充。'],
+['m','運算結果為 0 時，零值旗標 ZF ＝？',['1','0','不變','看有沒有進位'],'結果是零 → ZF＝1。'],
+['m','控制 CPU 是否允許「外部中斷」的旗標是？',['IF','TF','DF','OF'],'IF＝1 允許中斷，IF＝0 遮蔽中斷。'],
+['m','要讓 CPU 進入「單步執行模式」，要設定？',['TF＝1','TF＝0','IF＝1','DF＝1'],'TF 陷阱旗標：1 單步執行，0 正常執行。'],
+['m','DF＝1 時，字串操作的方向是？',['暫存器遞減，從高位址往下處理','暫存器遞增，從低位址往上處理','停止字串操作','一次跳兩個位址'],'DF＝1 遞減（高→低），DF＝0 遞增（低→高）。'],
+['m','運算結果超出暫存器能表示的最大範圍，會設定哪個旗標？',['OF 溢位旗標','CF 進位旗標','PF 同位元旗標','SF 符號旗標'],'CF 是有進位或借位；超出表示範圍是 OF。'],
+['m','PF 同位元旗標檢查的是？',['結果中「1」的個數是否為偶數','結果是否為負數','結果是否為零','有沒有進位'],'PF 看 1 的個數是不是偶數。'],
+['m','Intel 8086 是幾位元的 CPU？',['16 位元','8 位元','32 位元','64 位元'],'16 bit：8086、80286。'],
+['o','依 CPU 位元數由小到大排列',['Intel 4004','Intel 8080','Intel 80286','Intel 80486','Core i 系列'],'4 → 8 → 16 → 32 → 64 bit。']
+]},
+{k:'c2',n:'Chap.2',t:'微處理機硬體架構',q:[
+['m','決定 CPU 對記憶體「定址空間」的是哪一種匯流排？',['位址匯流排','資料匯流排','控制匯流排','USB 匯流排'],'位址線有幾條，就能定址 2 的幾次方個位置。'],
+['m','CPU 是幾位元，由哪一種匯流排的接腳數決定？',['資料匯流排','位址匯流排','控制匯流排','電源線'],'資料匯流排的寬度＝CPU 位元數。'],
+['m','資料匯流排的傳輸方式是？',['半雙工','單工','全雙工','不傳輸'],'資料可進可出，但同一時間只能一個方向 → 半雙工。'],
+['t','位址匯流排是單工傳輸。',true,'位址只會由 CPU 往外送。'],
+['m','RD、WR、M/IO 這些訊號走哪裡？',['控制匯流排（輸出線）','控制匯流排（輸入線）','位址匯流排','資料匯流排'],'RD、WR、M/IO 是 CPU 送出的輸出線；INTR、RESET 是外部送進來的輸入線。'],
+['o','CPU「讀取」記憶體的順序',['位址送進 MAR','送出讀取致能','資料進到 MDR'],'讀取：MAR → 讀取致能 → MDR。'],
+['o','CPU「寫入」記憶體的順序',['位址送進 MAR','要寫的資料放進 MDR','送出寫入致能'],'寫入：MAR → MDR → 寫入致能。'],
+['m','指令跟資料放在同一個記憶體、無法同時存取的是？',['馮紐曼結構','哈佛結構','記憶體映對式','鬆耦合'],'馮紐曼：同一個位置、無法同時存取，所以會塞車。'],
+['m','ARM、PIC、MCU、樹莓派（SoC）大多採用？',['哈佛結構','馮紐曼結構','緊耦合','菊鍊式'],'哈佛：程式記憶體、資料記憶體分開，效率高，常見於嵌入式系統。'],
+['t','哈佛結構的指令與資料可以有不同寬度。',true,'馮紐曼是同大小位元組，哈佛可以不同寬度。'],
+['t','一般個人電腦 PC 採用哈佛結構。',false,'PC、伺服器是馮紐曼（SISD）。'],
+['m','把 I/O 當成記憶體的一部分、用相同指令存取的是？',['記憶體映對式 I/O','獨立式 I/O','隔離式 I/O','DMA'],'記憶體映對式：佔用記憶體位址、速度較慢，例如 Motorola MC68000。'],
+['m','獨立式（隔離式）I/O 的特點是？',['要用特殊 I/O 指令，速度快','和記憶體用相同指令，速度慢','會佔用記憶體位址空間','只有 MC68000 在用'],'記憶體和 I/O 完全獨立，用 IN、OUT 這類特殊指令。'],
+['m','Intel 8086 用哪一種 I/O 定址方式？',['獨立式 I/O','記憶體映對式 I/O','哈佛式 I/O','菊鍊式 I/O'],'講義紅筆：8086、Core i → 獨立式；MC68000 → 記憶體映對式。']
+]},
+{k:'c3',n:'Chap.3',t:'微處理機軟體發展流程',q:[
+['m','MOV AX, 1234H 是哪種定址模式？',['立即定址','直接定址','暫存器定址','暫存器間接定址'],'資料直接寫在指令裡 → 立即定址，講義紅筆標「最快」。'],
+['m','MOV Rd, [20CH] 是哪種定址模式？',['直接定址','立即定址','暫存器間接定址','暫存器定址'],'中括號裡是記憶體位址 → 直接定址。'],
+['m','MOV Rd, [Rs] 是哪種定址模式？',['暫存器間接定址','暫存器定址','直接定址','立即定址'],'位址放在暫存器 Rs 裡，再去記憶體拿 → 暫存器間接定址。'],
+['m','MOV Rd, Rs 是哪種定址模式？',['暫存器定址','暫存器間接定址','直接定址','立即定址'],'兩邊都是暫存器、沒有中括號 → 暫存器定址。'],
+['m','RISC 的指令長度是？',['固定長度','可變長度','只有 8 位元','沒有限制'],'RISC 固定長度（大概一個時脈週期）；CISC 可變長度。'],
+['m','RISC 中可以存取記憶體的指令是？',['只有 LOAD 與 STORE','任何指令都可以','只有 MOV','只有 JMP'],'CISC 任何指令都能存取記憶體，RISC 只有 LOAD、STORE。'],
+['t','CISC 採用高度管線化設計。',false,'高度管線化是 RISC，講義 CISC 那格寫「無」。'],
+['m','下列何者屬於 RISC？',['ARM','8051','Pentium','Intel 80486'],'RISC：PowerPC、ARM、AVR、PIC。CISC：8051、Pentium。'],
+['m','CISC 的指令是怎麼執行的？',['由微程式執行','由硬體直接執行（固線式）','由編譯器執行','由 DMA 執行'],'RISC 才是硬體直接執行（固線式）。'],
+['m','RISC 的暫存器配置是？',['多組、大量暫存器','只有一組暫存器','沒有暫存器','只有累加器'],'CISC 一組暫存器，RISC 多組大量暫存器。'],
+['m','CISC 的指令數量大約？',['100～250 個','99 個以下','10 個以內','1000 個以上'],'CISC 指令 100～250 個、定址 5～20 種；RISC 指令 99 個以下、定址 1～5 種。'],
+['m','低階語言跟高階語言比，下列何者正確？',['執行快、可攜性差','執行慢、可攜性好','撰寫簡單、佔記憶體大','效率低、佔記憶體小'],'低階：快、效率高、佔記憶體小，但難寫、跨平台差。'],
+['m','把組合語言翻成目的檔（.OBJ）的是？',['組譯程式 Assembler','編譯程式 Compiler','直譯程式 Interpreter','載入程式 Loader'],'組合語言 → 組譯；高階語言 → 編譯或直譯。'],
+['o','排出高階語言從原始碼到執行的流程',['原始程式','編譯成 .OBJ 目的檔','Linker 連結函數庫','產生 .EXE 執行檔','Loader 載入記憶體執行'],'編譯 → 連結 → 執行檔 → 載入 → 執行。'],
+['m','下列何者是直譯式語言？',['Python','C','Fortran','COBOL'],'直譯：BASIC、LISP、Python、JavaScript。編譯：Fortran、COBOL、Pascal、C。'],
+['t','編譯式語言偵錯容易，比較適合初學者。',false,'直譯一次翻一行、偵錯容易、適合初學者；編譯是整個程式一次翻。'],
+['m','編譯（Compiler）跟直譯比，下列何者正確？',['執行快、保密性高、佔較多記憶體','執行慢、保密性低','每次執行都要重新翻譯','不會產生執行檔'],'編譯產生機器碼執行檔，不容易被看懂，所以保密性高。'],
+['m','虛擬指令 ORG 是做什麼的？',['設定程式起始位址','定義常數（等於）','程式結束','複製資料'],'EQU 等於、DUP 複製、ORG 起始、END 結束。'],
+['m','虛擬指令 END 是做什麼的？',['告訴組譯器程式結束','設定程式起始位址','定義常數','重複配置記憶體'],'END ＝ 結束。']
+]},
+{k:'c4',n:'Chap.4',t:'資料串／並列傳輸',q:[
+['m','一方只能傳送、另一方只能接收，例如印表機，是？',['單工','半雙工','全雙工','同步'],'單工＝單向。'],
+['m','可以切換方向但同一時間只能一邊傳，例如無線電對講機，是？',['半雙工','單工','全雙工','並列'],'半雙工＝分時雙向。'],
+['m','雙方可以同時傳送與接收，例如電話，是？',['全雙工','半雙工','單工','單端'],'全雙工＝同時雙向。'],
+['m','RS-232C 的最大傳輸距離大約？',['16 m','1.2 km','5 m','100 m'],'RS-232C 短距離 16 m、20 Kbps；RS-422／485 可到 1.2 km。'],
+['m','RS-232C 的電壓標準是？',['負邏輯：-3～-15V 代表 1','正邏輯：+3～+15V 代表 1','差動：A>B 代表 1','TTL：5V 代表 1'],'-3V～-15V 為 1（marking），+3V～+15V 為 0（spacing）。'],
+['m','可以「多對多」，32 個傳送端、32 個接收端的是？',['RS-485','RS-422','RS-232C','USB 2.0'],'232C 一對一、422 一對十、485 32 對 32。'],
+['m','RS-422 和 RS-485 的差別是？',['RS-422 全雙工，RS-485 半雙工','RS-422 單端，RS-485 差動','RS-422 只能傳 16 m','RS-485 只能一對一'],'兩個都是差動、1.2 km、10 Mbps；422 全雙工，485 半雙工。'],
+['t','RS-422 與 RS-485 都是差動訊號，最遠約 1.2 km。',true,'差動訊號抗雜訊，所以能傳很遠。'],
+['m','SPI 的連接線是？',['SCLK、MISO、MOSI、SS 四條','SCL、SDA 兩條','Data+、Data− 兩條','TX、RX、GND 三條'],'SCL、SDA 是 IIC 的。'],
+['m','IIC（I²C）的特色是？',['半雙工、有 ACK 認可訊號','全雙工、無交握','4 條線、速度較快','只能一對一'],'IIC：2 條線、半雙工、同步串列、一主多從、有 ACK。'],
+['t','SPI 是全雙工、同步、串列，速度比 IIC 快。',true,'SPI 較快、無交握、適合短距離。'],
+['m','USB 2.0 最高速度是？',['480 Mbps','5 Gbps','10 Gbps','20 Kbps'],'USB 2.0 480 Mbps、USB 3.0 5 Gbps、USB 3.1 10 Gbps。'],
+['m','USB 3.0 使用的編碼方式是？',['8b/10b','NRZI','128b/132b','單端'],'USB 2.0 用 NRZI，USB 3.1 用 128b/132b。'],
+['m','USB 3.0 有幾支腳位？',['9','4','5','24'],'USB 2.0 4 腳，USB 3.0 9 腳。'],
+['m','USB 2.0 的最大傳輸距離？',['5 m','3 m','16 m','1.2 km'],'USB 2.0 5 m，USB 3.0 3 m。'],
+['m','USB 最多可以連接幾個設備？',['127','64','32','255'],'USB 2.0、3.0 都是 127 個。'],
+['m','鍵盤、滑鼠、搖桿用哪一種 USB 傳輸？',['中斷型','等時型','巨量型','控制型'],'主機每隔 1～255 ms 週期性輪詢，適合慢速裝置。'],
+['m','麥克風、喇叭、影音視訊用哪一種 USB 傳輸？',['等時型','巨量型','中斷型','控制型'],'要維持固定速率，允許錯誤、無 CRC。'],
+['m','隨身碟、印表機、掃描器用哪一種 USB 傳輸？',['巨量型','等時型','中斷型','控制型'],'大量資料，失敗就重傳，有 CRC。'],
+['t','USB 等時型傳輸有 CRC 糾錯，保證資料正確。',false,'等時型允許錯誤、沒有 CRC；有 CRC 的是巨量型。'],
+['m','IEEE-488（GPIB）最多可以連幾台儀器？',['14 台','8 台','32 台','127 台'],'24 pin、8 bits 並列、最快 8 Mbps、纜線最長 20 m。'],
+['m','IEEE-488 的三種角色「不包含」？',['監控者 Monitor','控制器 Controller','發話者 Talker','收聽者 Listener'],'三種角色：Controller、Talker、Listener。'],
+['m','串列格式 N/8/1 代表？',['無同位檢查、8 bit 資料、1 個停止位元','8 個同位位元、1 個資料位元','偶同位、8 bit、1 個停止位元','奇同位、8 bit、1 個起始位元'],'再加上 1 個起始位元，一個字元共 10 bit。']
+]},
+{k:'c5',n:'Chap.5',t:'中斷',q:[
+['m','由程式一直去問 I/O，硬體簡單但速度慢的是？',['輪詢法 Polling','中斷法','DMA','菊鍊式'],'輪詢：由程式去詢問做決定，效率低。'],
+['m','速度最快、硬體最複雜、不用透過 CPU 的是？',['DMA 直接記憶體存取','輪詢法','中斷法','平行式控制'],'DMA 直接在記憶體和 I/O 之間搬資料。'],
+['m','中斷法中，I/O 向 CPU 提出的中斷請求訊號是？',['INTR','INTA','HLDA','RESET'],'I/O 送 INTR，CPU 回 INTA 中斷認可。'],
+['m','菊鍊式（Daisy-chain）的優先順序由什麼決定？',['串接的前後位置','遮罩暫存器','優先編碼器','軟體設定'],'硬體串接，越前面越優先。'],
+['m','平行式優先權控制由什麼組成？',['遮罩暫存器＋優先編碼器','串接的線路','DMA 控制器','計數器'],'菊鍊式靠串接；平行式靠遮罩暫存器＋優先編碼器。'],
+['m','8086 的 INT 0 是？',['除零中斷','單步中斷','NMI','溢位中斷'],'INT 0 除零、INT 1 單步、INT 2 NMI、INT 3 程式中斷、INT 4 溢位。'],
+['m','8086 的 INT 2 是？',['NMI 不可遮罩中斷','程式中斷','除零中斷','溢位中斷'],'INT 2 ＝ NMI。'],
+['m','8086 的 INT 4 是？',['溢位中斷','單步中斷','除零中斷','程式中斷'],'INT 4 ＝ 溢位中斷。'],
+['m','8086 的 INT 1 是？',['單步中斷','除零中斷','NMI','溢位中斷'],'INT 1 單步中斷，搭配 TF 旗標。'],
+['m','依講義，8086 中斷優先權最高的是？',['RESET 重置','NMI','INTR 外部中斷','INT n 軟體中斷'],'RESET 最大，INTR 外部硬體中斷最小。'],
+['o','依講義，8086 中斷優先權由高到低',['RESET','INT 0 除零中斷','INT 2 NMI','INT n 軟體中斷','INTR 外部中斷'],'RESET → INT 0 → INT 1 → INT 2 → INT 3 → INT 4 → INT n → INTR。'],
+['m','一顆 8259 可以管理幾個中斷源？',['8 個','4 個','16 個','64 個'],'IR0～IR7 共 8 個。'],
+['m','8259 串接後最多可以處理幾個中斷？',['64 個','8 個','16 個','128 個'],'1 主 8 僕串接，最多 64 個中斷請求。'],
+['m','8259 主晶片的 SP/EN 腳要接？',['Vcc','GND','空接','INTA'],'主 SP/EN＝Vcc，僕 SP/EN＝GND。'],
+['m','記錄「哪一個中斷正在被處理」的是？',['ISR 中斷服務暫存器','IRR 中斷請求暫存器','IMR 中斷遮罩暫存器','PR 優先權'],'ISR 做完會清除為 0。'],
+['m','IRR＝00000100，是哪一個 IR 提出中斷請求？',['IR2','IR5','IR4','IR1'],'從最右邊 bit0 數起，1 在 bit2 → IR2。'],
+['m','IMR＝01000001，哪些 IR 被禁能？',['IR0、IR6','IR1、IR7','IR0、IR7','只有 IR6'],'IMR 是 1 的位置就被遮罩：bit0、bit6。'],
+['m','設定 IR 中斷向量號碼（INT XX）的是？',['ICW2','ICW1','ICW3','ICW4'],'ICW1 單顆／串接、ICW2 向量號碼、ICW3 串接設定、ICW4 全巢模式與 EOI。'],
+['m','設定 8259 為單顆模式或串接模式的是？',['ICW1','ICW2','ICW3','OCW1'],'ICW1 ＝ 工作模式。'],
+['m','OCW1 的功能是？',['遮罩 IR0～IR7，寫入 IMR','指定 IR 的優先順序','選擇讀 ISR 或 IRR','設定中斷向量'],'OCW1 遮罩、OCW2 優先順序、OCW3 讀 ISR／IRR。'],
+['m','選擇讀取 ISR 或 IRR 內容的是？',['OCW3','OCW2','OCW1','ICW4'],'OCW3。'],
+['t','ICW3 是串接模式時才需要設定的。',true,'設定主 8259 哪些 IR 接了僕晶片，以及僕 8259 的識別碼。']
+]},
+{k:'c6',n:'Chap.6',t:'記憶體資料存取',q:[
+['m','主記憶體和輔助記憶體比，下列何者正確？',['主記憶體快、容量小、價格高','主記憶體慢、容量大','輔助記憶體由 CPU 直接存取','輔助記憶體是暫時性儲存'],'主記憶體：CPU 直接存取、暫時性；輔助記憶體：間接存取、永久性。'],
+['m','只能由 IC 製造廠用光罩把資料做進去的是？',['MASK ROM','PROM','EPROM','FLASH'],'使用者完全不能燒錄。'],
+['m','使用者只能燒錄一次（燒斷熔絲）的是？',['PROM','EPROM','EEPROM','MASK ROM'],'燒完就不能更新。'],
+['m','要用紫外線清除資料的是？',['EPROM','EEPROM','PROM','FLASH'],'EPROM 紫外線清除；EEPROM 用高電壓清除。'],
+['m','在電路工作中可讀可寫、用高電壓清除資料的是？',['EEPROM','EPROM','PROM','MASK ROM'],'EEPROM 在電路中就能改。'],
+['t','FLASH 允許寫入的次數遠高於 EEPROM。',true,'FLASH 功能類似 EEPROM，用電壓清除。'],
+['m','SRAM 的記憶細胞是？',['正反器','電容','熔絲','光罩'],'SRAM 正反器，DRAM 電容。'],
+['m','需要 Refresh（刷新）的是？',['DRAM','SRAM','MASK ROM','暫存器'],'電容會漏電，所以 DRAM 要一直刷新。'],
+['m','SRAM 跟 DRAM 比，下列何者正確？',['SRAM 快、耗電大、密度低','SRAM 慢、耗電小','SRAM 需要刷新','SRAM 容量比較大'],'DRAM 慢、省電、密度高、容量大，所以拿來當主記憶體。'],
+['m','NAND FLASH 的特性是？',['寫入快、容量大、成本低','讀取最快、容量小','成本高、市占率下降','寫入慢、容量小'],'NOR：讀快、寫慢、容量小、成本高、市占率減少。'],
+['o','記憶裝置存取速度，由快到慢',['暫存器','快取記憶體','主記憶體 DRAM','固態硬碟 SSD','光碟'],'暫存器 > 快取（L1>L2>L3）> 主記憶體 > 輔助記憶體。'],
+['o','輔助記憶體速度，由快到慢',['固態硬碟 SSD','傳統硬碟','USB 2.0','光碟','軟碟'],'SSD > 傳統硬碟 > USB 2.0 > 光碟 > 軟碟。'],
+['m','DVD-9 是？',['單面雙層 8.5 GB','單面單層 4.7 GB','單面雙層 50 GB','單面單層 25 GB'],'DVD-5 單面單層 4.7 GB，DVD-9 單面雙層 8.5 GB。'],
+['m','藍光 BD 單面單層的容量？',['25 GB','4.7 GB','50 GB','128 GB'],'BD：單層 25、雙層 50、三層 100、四層 128 GB。'],
+['m','8237 DMAC 有幾個通道？',['4 個','8 個','2 個','16 個'],'8237 共 40 支腳、4 個通道，同一時間只有一個通道在傳。'],
+['m','8237 優先權最高的通道是？',['DREQ0','DREQ3','DREQ1','都一樣'],'DREQ0 最高、DREQ3 最低。'],
+['m','8237 用主、從兩層串接，最多可以擴充幾個通道？',['16 個','8 個','64 個','4 個'],'串接模式最多擴充 16 個通道。'],
+['m','8237 一次只傳一個位元組、效率低，但不會長時間佔用匯流排的是？',['單一傳輸模式','區塊傳送模式','要求傳輸模式','串接模式'],'區塊傳送要等計數器減到 0 才還控制權，效率高但 CPU 要等很久。'],
+['m','DMA 只在 CPU 沒用匯流排時才偷來用，講義說最佳的是？',['週期竊取式','要求式','突發式','輪詢式'],'把 DMA 週期塞進 CPU 週期裡。'],
+['m','DMA 要 CPU 交出匯流排，送出的訊號是？',['HOLD（BR）','HLDA（BG）','INTA','RESET'],'DMA 送 HOLD（BR），CPU 回 HLDA（BG）。'],
+['m','硬碟存取時間＝？',['搜尋時間＋旋轉時間＋資料傳輸時間','搜尋時間 × 旋轉時間','旋轉時間＋資料傳輸時間','資料量 ÷ 傳輸速率'],'S ＋ R ＋ T。'],
+['m','驅動臂把磁頭移到指定磁軌所花的時間叫？',['搜尋時間','旋轉時間','資料傳輸時間','存取時間'],'旋轉時間是等磁碟轉到指定磁區。'],
+['m','用 LBA 計算硬碟容量的方法是？',['磁區數 × 512 Byte','磁頭 × 磁軌 × 磁區 × 512 Byte','磁軌數 × 512 Byte','磁頭數 × 512 Byte'],'CHS 才是 磁頭 × 磁軌 × 磁區 × 512 Byte。']
+]},
+{k:'c7',n:'Chap.7',t:'多核心微處理機',q:[
+['m','只有一個控制單元和運算單元，一次一道指令、一筆資料的是？',['SISD','SIMD','MISD','MIMD'],'單指令流單資料流，像一般單核 PC。'],
+['m','一個控制單元、多個運算單元，用同一道指令處理多筆資料的是？',['SIMD','SISD','MISD','MIMD'],'單指令流多資料流。'],
+['m','多核心微處理機屬於哪一類？',['MIMD','SIMD','MISD','SISD'],'多個獨立控制單元＋運算單元，真正平行處理。'],
+['m','講義說「只增加電路複雜度，並未提升效能」的是？',['MISD','MIMD','SIMD','SISD'],'MISD 每次只能拿一筆資料，所以沒變快。'],
+['t','SIMD 因為一般程式很少有大量資料做相同運算，所以講義說它較不實用。',true,'講義原文。'],
+['m','各處理機有自己的快取，但共用匯流排、記憶體、同一個作業系統的是？',['緊耦合','鬆耦合','菊鍊式','哈佛結構'],'緊耦合：把程式切成片段，多個處理機同時執行。'],
+['m','每個處理器有獨立記憶體、作業系統，像多台電腦用網路連起來的是？',['鬆耦合','緊耦合','SIMD','記憶體映對式'],'鬆耦合：只是被整合進一台電腦系統內。'],
+['t','緊耦合系統會把一個程式分成多個片段，交給多個處理機同時執行。',true,'因為共用記憶體和作業系統。']
+]},
+{k:'c8',n:'Chap.8',t:'微電腦系統架構與應用',q:[
+['m','台灣杉二號是？',['超級電腦','大型電腦','小型電腦','微型電腦'],'超級電腦例子：神威太湖之光、台灣杉二號。'],
+['m','氣象預報、風洞研究、核武飛彈模擬通常用？',['超級電腦','小型電腦','微型電腦','大型電腦'],'超級電腦：極大容量與計算速度，用於高速科學計算。'],
+['m','銀行 ATM 交易處理、電子商務的中央主機通常是？',['大型電腦','超級電腦','小型電腦','微型電腦'],'大型電腦：穩定、安全，支持大量終端機。'],
+['m','IBM 370、IBM S/390 屬於？',['大型電腦','超級電腦','小型電腦','微型電腦'],'大型電腦的例子。'],
+['m','有時被叫做伺服器（Server），例如 DEC Alpha、Sun Ultra 的是？',['小型電腦','大型電腦','微型電腦','超級電腦'],'小型電腦：多用戶並行處理，中小企業資料處理。'],
+['m','平板、穿戴式裝置、遊戲機屬於？',['微型電腦','小型電腦','大型電腦','超級電腦'],'最常見的電腦類型，功能和外形彈性多變。'],
+['t','超級電腦通常需要乾淨無塵和溫控的環境。',true,'講義原文。'],
+['m','AlphaGo 下圍棋、IBM Deep Blue 下西洋棋，講義歸在哪一類電腦的應用？',['超級電腦','大型電腦','小型電腦','微型電腦'],'人工智慧屬於超級電腦的應用。'],
+['t','大型電腦常當作分散式資料處理的中央主機。',true,'支持大量終端機操作。']
+]},
+{k:'calc',n:'加分關',t:'公式計算',q:[
+['m','CPU 時脈 200 MHz，CPI＝4，是幾 MIPS？',['50','800','204','196'],'MIPS ＝ MHz ÷ CPI ＝ 200 ÷ 4 ＝ 50。'],
+['m','CPU 時脈 1 GHz，CPI＝2，是幾 MIPS？',['500','2000','50','0.5'],'1 GHz ＝ 1000 MHz，1000 ÷ 2 ＝ 500。'],
+['m','50 MIPS，每個指令 4 Byte，頻寬是？',['200 MB/s','12.5 MB/s','54 MB/s','50 MB/s'],'頻寬 ＝ MIPS × Byte ＝ 50 × 4 ＝ 200 MB/s。'],
+['m','記憶體位址 0000H～0FFFH，空間有多大？',['4 KB','1 KB','16 KB','4 MB'],'終點 − 起點 ＋ 1 ＝ 1000H ＝ 2¹² ＝ 4096 ＝ 4K。'],
+['m','記憶體位址 2000H～3FFFH，空間有多大？',['8 KB','16 KB','4 KB','2 KB'],'3FFFH − 2000H ＋ 1 ＝ 2000H ＝ 2¹³ ＝ 8K。'],
+['m','8086 有 20 條位址線，可以定址多大的記憶體？',['1 MB','20 KB','64 KB','1 GB'],'2²⁰ ＝ 1M。'],
+['m','16 條位址線可以定址多大的記憶體？',['64 KB','16 KB','1 MB','32 KB'],'2¹⁶ ＝ 65536 ＝ 64K。'],
+['m','N/8/1 格式、鮑率 9600 bps，傳 960 Byte 要多久？',['1 秒','0.8 秒','0.1 秒','10 秒'],'每個 Byte 要 1＋8＋1 ＝ 10 bit：960 × 10 ÷ 9600 ＝ 1 秒。'],
+['m','N/8/1 格式、鮑率 2400 bps，傳 480 Byte 要多久？',['2 秒','1.6 秒','0.2 秒','5 秒'],'480 × 10 ÷ 2400 ＝ 2 秒。只乘 8 會算出 1.6 秒，是陷阱。'],
+['m','轉速 6000 rpm 的硬碟，平均旋轉時間是？',['5 ms','10 ms','2.5 ms','0.1 ms'],'轉一圈 60 ÷ 6000 ＝ 0.01 秒 ＝ 10 ms，平均取一半 ＝ 5 ms。'],
+['m','轉速 7200 rpm 的硬碟，平均旋轉時間約？',['4.17 ms','8.33 ms','2.08 ms','7.2 ms'],'½ × 60 ÷ 7200 ≈ 0.00417 秒。'],
+['m','搜尋 1.2 ms、6000 rpm、讀 1 MB、傳輸速率 200 MB/s，存取時間是？',['11.2 ms','6.2 ms','16.2 ms','1.2 ms'],'S＋R＋T ＝ 1.2 ＋ 5 ＋ 5（1 ÷ 200 秒）＝ 11.2 ms。'],
+['m','2 個磁頭 × 1024 磁軌 × 1024 磁區，每磁區 512 Byte，容量是？',['1 GB','512 MB','2 GB','1 MB'],'2¹ × 2¹⁰ × 2¹⁰ × 2⁹ ＝ 2³⁰ ＝ 1G。'],
+['m','K、M、G、T、P、E 中，P 是 10 的幾次方？',['10¹⁵','10¹²','10⁹','10¹⁸'],'K 10³、M 10⁶、G 10⁹、T 10¹²、P 10¹⁵、E 10¹⁸。']
+]}
+];
+
+const KEY='mp-quest-v1', RANK={'甲上':4,'甲':3,'乙':2,'丙':1};
+const $v=document.getElementById('v');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pickOne=a=>a[Math.random()*a.length|0];
+const ALL=[];CH.forEach(c=>c.q.forEach((r,i)=>ALL.push({id:c.k+'-'+i,k:c.k,r})));
+const chOf=k=>CH.find(c=>c.k===k);
+let P={q:{},best:{},hi:{}},G=null,view='home',arm=false,armT=0;
+
+const st=id=>P.q[id]||{b:0,w:0,s:0};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.q)P={q:d.q,best:d.best||{},hi:d.hi||{}}}catch(e){}};
+const mastery=list=>list.length?Math.round(list.filter(x=>st(x.id).b>=2).length/list.length*100):0;
+const bookList=()=>ALL.filter(x=>{const s=st(x.id);return s.w>0&&s.b<2});
+const ansText=r=>r[0]==='m'?r[2][0]:r[0]==='t'?(r[2]?'○ 對':'✕ 錯'):r[2].join(' → ');
+const top=()=>window.scrollTo(0,0);
+
+const PINS=[28,46,64,82].map(y=>`<rect x="8" y="${y}" width="22" height="9" rx="2"/><rect x="110" y="${y}" width="22" height="9" rx="2"/>`).join('');
+const CHIP=`<ellipse cx="70" cy="117" rx="50" ry="5" fill="#000" opacity=".13"/>
+<g fill="var(--pin)" stroke="var(--ink)" stroke-width="2">${PINS}</g>
+<rect x="24" y="12" width="92" height="98" rx="10" fill="var(--chip)" stroke="var(--ink)" stroke-width="2.5"/>
+<rect x="100" y="20" width="12" height="84" rx="5" fill="var(--chipD)"/>
+<rect x="34" y="17" width="54" height="4" rx="2" fill="#fff" opacity=".2"/>
+<path d="M61 12a9 9 0 0 0 18 0" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>
+<circle cx="37" cy="28" r="3.5" fill="#fff" opacity=".35"/>
+<g class="fn"><circle cx="54" cy="56" r="8" fill="#fff"/><circle cx="86" cy="56" r="8" fill="#fff"/><circle cx="56" cy="58" r="4" fill="#1d1d21"/><circle cx="88" cy="58" r="4" fill="#1d1d21"/><path d="M60 80q10 7 20 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>
+<g class="fo"><path d="M46 60q8-12 16 0M78 60q8-12 16 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M57 74h26q-2 14-13 14t-13-14z" fill="#ff8f8f" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="42" cy="74" rx="6" ry="3.5" fill="#ff8f8f" opacity=".8"/><ellipse cx="98" cy="74" rx="6" ry="3.5" fill="#ff8f8f" opacity=".8"/></g>
+<g class="fb"><path d="M47 50l13 13M60 50l-13 13M80 50l13 13M93 50l-13 13" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56 84q5-6 10 0t10 0t10 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M106 22q7 10 0 14q-7-4 0-14z" fill="#8fc6ff" stroke="var(--ink)" stroke-width="1.5"/></g>
+<text x="70" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" opacity=".45" font-family="Arial,sans-serif">8051</text>`;
+const chip=m=>`<svg class="chip ${m||''}" viewBox="0 0 140 124" aria-hidden="true">${CHIP}</svg>`;
+const PENCIL=`<g transform="rotate(-30 100 70)"><rect x="8" y="60" width="18" height="20" rx="3" fill="#f39aa8" stroke="var(--ink)" stroke-width="2"/><rect x="24" y="59" width="12" height="22" fill="#c9ccd3" stroke="var(--ink)" stroke-width="2"/><rect x="36" y="60" width="128" height="20" fill="#f6c330" stroke="var(--ink)" stroke-width="2"/><rect x="37" y="73" width="126" height="6" fill="#dba01a"/><path d="M164 60l30 10-30 10z" fill="#f0d3a4" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M184 66.7l10 3.3-10 3.3z" fill="#2b2b2b"/><text x="100" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#1d1d21" font-family="Arial,sans-serif">2B</text></g>`;
+const BUBS=[0,1,2,3].map(i=>`<ellipse cx="${22+i*22}" cy="178" rx="8" ry="5.5" fill="${i===2?'var(--fill)':'none'}" stroke="var(--bub)" stroke-width="2"/>`).join('');
+const ART=`<svg class="art" viewBox="0 0 200 192" aria-hidden="true">${PENCIL}${BUBS}<g transform="translate(46 48)"><g class="chip">${CHIP}</g></g></svg>`;
+
+const bat=l=>`<span class="bat${l===1?' low':''}" aria-label="電量 ${l}/3">${[0,1,2].map(i=>`<i class="${i<l?'on':''}"></i>`).join('')}</span>`;
+
+function vHome(){
+  const bk=bookList().length, seen=ALL.filter(x=>st(x.id).s>0).length;
+  const rows=CH.map(c=>{
+    const list=ALL.filter(x=>x.k===c.k),m=mastery(list),g=P.best[c.k];
+    return `<button class="ch" data-act="go" data-k="${c.k}"><span class="no hand">${c.k==='calc'?'＋':c.n.slice(5)}</span><span><b>${esc(c.t)}</b><small>${c.n}・${list.length} 題・熟練 ${m}%</small><span class="bar"><i style="width:${m}%"></i></span></span>${g?`<span class="stamp hand">${g}</span>`:'<span class="stamp none">未過</span>'}</button>`;
+  }).join('');
+  return `<section class="hero"><div class="wrap">
+  <div class="hg"><div><h1 class="hand"><span>微處理機</span><br><span>闖關筆記</span></h1>
+  <p class="note hand">照講義 Ch.1～8 出題。答錯的會一直回來考你，連對 2 次才算真的會。</p></div>${ART}</div>
+  <div class="stats"><div><b class="hand">${mastery(ALL)}%</b><span>總熟練度</span></div><div><b class="hand">${bk}</b><span>錯題本</span></div><div><b class="hand">${seen}<small style="font-size:16px">/${ALL.length}</small></b><span>練過的題目</span></div></div>
+  <div class="acts"><button class="btn y" data-act="book">錯題本（${bk}）</button><button class="btn" data-act="mix">綜合大亂鬥</button></div>
+  </div></section>
+  <section class="wrap"><h2 class="hand">章節關卡</h2><p class="sub">每關 10 題、3 格電。沒練過或常錯的題目會優先出現。</p>${rows}</section>
+  <footer class="wrap foot"><p>紀錄只存在這台手機的瀏覽器裡，換手機或清除瀏覽資料就會重來。</p><button class="btn${arm?' arm':''}" data-act="reset">${arm?'再按一次就全部清除':'清除紀錄'}</button></footer>`;
+}
+
+function makeItem(x){
+  const [t,q,a,e]=x.r,it={id:x.id,k:x.k,t,q,e,done:false,ok:null,sel:null,add:0};
+  if(t==='m')it.opts=shuf(a.map((s,i)=>({s,ok:i===0})));
+  if(t==='t')it.opts=[{s:'對',b:'○',ok:a===true},{s:'錯',b:'✕',ok:a===false}];
+  if(t==='o'){let p;do{p=shuf(a.map((s,i)=>({s,i})))}while(p.every((o,s)=>o.i===s));it.pool=p;it.pick=[]}
+  return it;
+}
+
+function startRun(mode,k){
+  let list,label;
+  if(mode==='ch'){const c=chOf(k);label=c.n+' '+c.t;list=shuf(ALL.filter(x=>x.k===k)).sort((a,b)=>st(a.id).b-st(b.id).b).slice(0,10);list=shuf(list)}
+  else if(mode==='book'){label='錯題本強化';list=shuf(bookList()).slice(0,10)}
+  else{label='綜合大亂鬥';list=shuf(ALL).slice(0,12)}
+  if(!list.length){view='book';render();top();return}
+  G={mode,k:k||'',label,items:list.map(makeItem),i:0,life:mode==='book'?null:3,score:0,combo:0,maxc:0,right:0,mood:'',say:mode==='book'?'這些都是你錯過的，再來一次':'開始囉，答錯的會進錯題本'};
+  view='play';render();top();
+}
+
+function answer(ok){
+  const it=G.items[G.i];if(it.done)return;
+  it.done=true;it.ok=ok;
+  const s=Object.assign({},st(it.id));s.s++;
+  if(ok){s.b=Math.min(s.b+1,3);G.combo++;G.maxc=Math.max(G.maxc,G.combo);G.right++;it.add=100+20*(G.combo-1);G.score+=it.add;G.mood='ok';G.say=G.combo>=3?`連對 ${G.combo} 題！`:pickOne(['對！','穩','這題你會了','漂亮'])}
+  else{s.b=0;s.w++;G.combo=0;if(G.life!==null)G.life--;G.mood='bad';G.say=G.life===1?'剩最後一格電了…':G.life===0?'沒電了…':pickOne(['啊…','差一點','看一下紅筆解析','記起來，下次就會'])}
+  P.q[it.id]=s;save();render();
+  const fb=document.getElementById('fb');
+  if(fb)fb.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+
+function next(){
+  if(G.life===0||G.i>=G.items.length-1)return finish();
+  G.i++;G.mood='';G.say=G.combo>=2?`已經連對 ${G.combo} 題，繼續`:pickOne(['下一題','慢慢看，不用急','先刪掉明顯錯的']);
+  render();top();
+}
+
+function finish(){
+  const n=G.items.length,w=G.items.filter(x=>x.done&&!x.ok).length,out=G.life===0;
+  const g=out?'沒電':w===0?'甲上':w/n<=.15?'甲':w/n<=.3?'乙':'丙';
+  if(G.mode==='ch'){if(!out&&(RANK[g]||0)>(RANK[P.best[G.k]]||0))P.best[G.k]=g;P.hi[G.k]=Math.max(P.hi[G.k]||0,G.score)}
+  G.res=g;save();view='res';render();top();
+}
+
+function vPlay(){
+  const it=G.items[G.i],n=G.items.length,L='ABCD';
+  let body='';
+  if(it.t==='m'||it.t==='t'){
+    const btns=it.opts.map((o,j)=>{
+      let c='op';
+      if(it.done){if(o.ok)c+=' right';if(it.sel===j)c+=' sel';if(it.sel===j&&!o.ok)c+=' wrong';if(!o.ok&&it.sel!==j)c+=' dim'}
+      const inner=it.t==='t'?`<span class="big hand">${o.b}</span><span class="tx">${o.s}</span>`:`<span class="bb">${L[j]}</span><span class="tx">${esc(o.s)}</span>`;
+      return `<button class="${c}" data-act="pick" data-j="${j}"${it.done?' disabled':''}>${inner}</button>`;
+    }).join('');
+    body=`<div class="${it.t==='t'?'tf':'opts'}">${btns}</div>`;
+  }else{
+    const full=it.pick.length===it.pool.length;
+    const slots=it.pool.map((_,s)=>{
+      const p=it.pick[s];
+      if(p===undefined)return `<li><div class="slot"><span class="n">${s+1}</span><span>${s===it.pick.length?'點下面的選項放進來':''}</span></div></li>`;
+      const c='slot f'+(it.done?(it.pool[p].i===s?' ok':' no'):'');
+      return `<li><button class="${c}" data-act="un" data-s="${s}"${it.done?' disabled':''}><span class="n">${s+1}</span><span>${esc(it.pool[p].s)}</span></button></li>`;
+    }).join('');
+    body=`<ol class="slots">${slots}</ol>`+(it.done?'':`<div class="pool">${it.pool.map((o,p)=>`<button class="pc" data-act="pk" data-p="${p}"${it.pick.includes(p)?' disabled':''}>${esc(o.s)}</button>`).join('')}</div><div class="orow"><button class="btn" data-act="clr"${it.pick.length?'':' disabled'}>重排</button><button class="btn y" data-act="sub"${full?'':' disabled'}>送出</button></div>`);
+  }
+  let fb='';
+  if(it.done){
+    const raw=ALL.find(x=>x.id===it.id).r,last=G.life===0||G.i>=n-1;
+    const h=it.ok?`<h3 class="hand g"><mark>答對 +${it.add}</mark></h3>`:`<h3 class="hand">答錯了${G.life===null?'':'，電量 −1'}</h3>`;
+    const seq=!it.ok&&it.t==='o'?`<ol class="seq">${raw[2].map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:'';
+    fb=`<div class="fb" id="fb">${h}${seq}<p class="ex hand">${esc(it.e)}</p><button class="btn y" data-act="next">${last?'看成績':'下一題 →'}</button></div>`;
+  }
+  const tag=it.t==='m'?'單選題':it.t==='t'?'是非題':'排序題・依序點選';
+  return `<div class="pt"><div class="wrap"><button class="back" data-act="quit">← 離開</button><span class="lbl">${esc(G.label)}</span>${G.life===null?'':bat(G.life)}<span class="sc hand">${G.score}</span></div><div class="prog"><i style="width:${(G.i+(it.done?1:0))/n*100}%"></i></div></div>
+  <section class="wrap"><div class="mr">${chip(G.mood)}<div class="say hand${G.mood==='bad'?' bad':''}">${esc(G.say)}</div></div>
+  <div class="qn"><span>第 ${G.i+1} / ${n} 題</span><span>${G.combo>=2?'連對 '+G.combo:''}</span></div>
+  <div class="qc"><span class="tag">${tag}</span><p class="qt">${esc(it.q)}</p>${body}</div>${fb}</section>`;
+}
+
+function vRes(){
+  const g=G.res,n=G.items.length,done=G.items.filter(x=>x.done).length,wrong=G.items.filter(x=>x.done&&!x.ok);
+  const msg={'甲上':'全對，這章你穩了','甲':'只錯一點點，看一下錯題','乙':'還可以，錯題本記得刷','丙':'多刷幾次錯題本就會了','沒電':'電量耗盡，先看下面錯的再來'}[g];
+  const miss=wrong.map(it=>{const x=ALL.find(y=>y.id===it.id);return `<li><small>${esc(chOf(x.k).n)}</small><p>${esc(it.q)}</p><p class="a">正解：<mark>${esc(ansText(x.r))}</mark></p></li>`}).join('');
+  const bk=bookList().length;
+  return `<section class="wrap res"><p class="lb">${esc(G.label)}</p>
+  <div class="stamp big hand${g==='沒電'?' out':''}">${g}</div><p class="msg hand">${msg}</p>
+  <div class="nums"><div><b class="hand">${G.score}</b><span>得分</span></div><div><b class="hand">${G.right}/${done}</b><span>答對${done<n?'（共 '+n+' 題）':''}</span></div><div><b class="hand">${G.maxc}</b><span>最高連對</span></div></div>
+  ${wrong.length?`<h2 class="hand" style="text-align:left">這次錯的</h2><p class="sub" style="text-align:left">已經收進錯題本，連對 2 次才會畢業。</p><ul class="miss">${miss}</ul>`:''}
+  <div class="acts"><button class="btn y" data-act="again">再挑戰一次</button><button class="btn" data-act="home">回目錄</button></div>
+  ${bk&&G.mode!=='book'?`<button class="btn one" data-act="bookrun">馬上刷錯題本（${bk}）</button>`:''}</section>`;
+}
+
+function vBook(){
+  const list=bookList();
+  const head=`<div class="pt"><div class="wrap"><button class="back" data-act="home">← 目錄</button><span class="lbl">錯題本</span><span class="sc hand">${list.length}</span></div></div>`;
+  if(!list.length)return head+`<section class="wrap empty"><svg viewBox="0 0 140 124" class="chip ok" aria-hidden="true">${CHIP}</svg><h2 class="hand">目前沒有錯題</h2><p class="sub">去闖關吧，答錯的題目會自動收進來。</p><button class="btn y" data-act="home">回目錄選關卡</button></section>`;
+  const items=list.map(x=>{const s=st(x.id);return `<li><small>${esc(chOf(x.k).n)}・錯 ${s.w} 次・再連對 ${2-s.b} 次就畢業</small><p>${esc(x.r[1])}</p><p class="a">正解：<mark>${esc(ansText(x.r))}</mark></p><p class="e hand">${esc(x.r[3])}</p></li>`}).join('');
+  return head+`<section class="wrap"><div class="mr">${chip('')}<div class="say hand">${list.length} 題等你，一次抽 ${Math.min(10,list.length)} 題</div></div><button class="btn y" data-act="bookrun">開始強化複習</button><ul class="bk">${items}</ul><div style="height:30px"></div></section>`;
+}
+
+function render(){$v.innerHTML=view==='play'&&G?vPlay():view==='res'&&G?vRes():view==='book'?vBook():vHome()}
+
+$v.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  const a=b.dataset.act,it=G&&G.items?G.items[G.i]:null;
+  if(a==='go')startRun('ch',b.dataset.k);
+  else if(a==='mix')startRun('mix');
+  else if(a==='bookrun')startRun('book');
+  else if(a==='book'){view='book';render();top()}
+  else if(a==='home'||a==='quit'){view='home';G=null;render();top()}
+  else if(a==='pick'){it.sel=+b.dataset.j;answer(it.opts[it.sel].ok)}
+  else if(a==='pk'){const p=+b.dataset.p;if(!it.pick.includes(p))it.pick.push(p);render()}
+  else if(a==='un'){it.pick.splice(+b.dataset.s,1);render()}
+  else if(a==='clr'){it.pick=[];render()}
+  else if(a==='sub'){answer(it.pick.every((p,s)=>it.pool[p].i===s))}
+  else if(a==='next')next();
+  else if(a==='again')startRun(G.mode,G.k);
+  else if(a==='reset'){
+    clearTimeout(armT);
+    if(arm){P={q:{},best:{},hi:{}};save();arm=false}else{arm=true;armT=setTimeout(()=>{arm=false;if(view==='home')render()},4000)}
+    render();
+  }
+});
+
+function start(d){
+  load();
+  if(d&&d.P&&d.P.q)P=d.P;
+  if(d&&d.G&&d.G.items){G=d.G;view=d.view||'home'}
+  if((view==='play'||view==='res')&&!G)view='home';
+  render();
+}
+window.claude?.hot?.snapshot?.(()=>({P,G,view}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
